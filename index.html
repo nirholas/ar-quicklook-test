@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interactive AR Quick Look test</title>
+<style>
+:root{color-scheme:light dark;--bg:#ffe3dc;--ink:#1a1817;--teal:#0d7680;--claret:#990f3d;--card:#fff6f3}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1512;--ink:#f4ece8;--teal:#4fc1c9;--claret:#ff7aa5;--card:#2a201c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px max(5vw,16px) 48px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0 0 10px}
+ol{padding-left:1.3em}li{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border-radius:18px;padding:14px}
+.card h2{margin:10px 0 8px;font-size:20px}
+.ar{display:block;border-radius:14px;overflow:hidden;background:linear-gradient(#0d7680,#0a5b63)}
+.ar img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--claret);color:#fff;font-weight:600;text-decoration:none;overflow:hidden}
+.btn img{position:absolute;width:1px;height:1px;opacity:0}
+small{opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<h1>Tap the agent. It dances.</h1>
+<p>Open this page in Safari on an iPhone or iPad and tap a button. The character lands on your floor in AR. Then:</p>
+<ol>
+<li><b>Wait a second:</b> it should idle and breathe on its own.</li>
+<li><b>Tap it:</b> it should dance with music for 8 seconds, then go back to idling.</li>
+<li><b>Walk away, then come within about 1.5 m:</b> it should turn to face you.</li>
+</ol>
+<p><small>A and B differ in one internal detail (which part of the character the animation targets). If A doesn't dance, try B. Each file is about 10 MB.</small></p>
+<div class="grid">
+  <div class="card">
+    <a class="ar" rel="ar" href="jessica-dance-a.usdz"><img src="jessica.png" alt="Jessica, a 3D avatar"></a>
+    <h2>Jessica</h2>
+    <div class="row">
+      <a class="btn" rel="ar" href="jessica-dance-a.usdz"><img src="jessica.png" alt="">View A in AR</a>
+      <a class="btn" rel="ar" href="jessica-dance-b.usdz"><img src="jessica.png" alt="">View B in AR</a>
+    </div>
+  </div>
+  <div class="card">
+    <a class="ar" rel="ar" href="agent-dance-a.usdz"><img src="agent.png" alt="The default three.ws avatar"></a>
+    <h2>Default agent</h2>
+    <div class="row">
+      <a class="btn" rel="ar" href="agent-dance-a.usdz"><img src="agent.png" alt="">View A in AR</a>
+      <a class="btn" rel="ar" href="agent-dance-b.usdz"><img src="agent.png" alt="">View B in AR</a>
+    </div>
+  </div>
+</div>
+<p><small>Test build from three.ws. The music is generated, not sampled.</small></p>
+</main>
+</body>
+</html>
